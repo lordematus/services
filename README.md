@@ -40,6 +40,7 @@ Set the generated app config's `name` to `services.apps.example`, then add
 ```text
 .
 ├── services/
+│   ├── core/                 # Shared project functionality and user model
 │   ├── manage.py
 │   └── services/
 │       ├── apps/             # Individual service apps
@@ -56,9 +57,10 @@ models, views, URLs, templates, and tests inside their own app.
 
 ## User model
 
-The project uses `core.User`, an `AbstractUser` subclass with a UUID primary
-key. Reference the configured user model through `settings.AUTH_USER_MODEL` in
-model relations and `get_user_model()` at runtime.
+The project uses `core.User` in the shared `services/core/` app. It is an
+`AbstractUser` subclass with a UUID primary key. Reference the configured user
+model through `settings.AUTH_USER_MODEL` in model relations and
+`get_user_model()` at runtime.
 
 ## Dependencies
 
