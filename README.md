@@ -54,6 +54,12 @@ Keep cross-service infrastructure in the Django project or in a small shared
 package only when multiple apps genuinely need it. Keep service-specific
 models, views, URLs, templates, and tests inside their own app.
 
+## User model
+
+The project uses `core.User`, an `AbstractUser` subclass with a UUID primary
+key. Reference the configured user model through `settings.AUTH_USER_MODEL` in
+model relations and `get_user_model()` at runtime.
+
 ## Dependencies
 
 Add runtime or development dependencies with `uv add` and `uv add --dev`.
