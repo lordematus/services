@@ -26,25 +26,26 @@ Run Django's project checks with:
 uv run python services/manage.py check
 ```
 
-Create an app under the shared app package with:
+Create a service app with:
 
 ```sh
-uv run python services/manage.py startapp example services/services/apps/example
+uv run python services/manage.py startapp example services/example
 ```
 
-Set the generated app config's `name` to `services.apps.example`, then add
-`services.apps.example.apps.ExampleConfig` to `INSTALLED_APPS`.
+The generated app config already uses the `example` package name. Add
+`example.apps.ExampleConfig` to `INSTALLED_APPS`.
 
 ## Project layout
 
 ```text
 .
 ├── services/
+│   ├── core/                 # Shared project functionality and user model
 │   ├── manage.py
 │   └── services/
-│       ├── apps/             # Individual service apps
 │       ├── settings.py       # Project settings
 │       └── urls.py           # Root URL configuration
+│   └── <app_name>/           # One Django app for each independent service
 ├── .python-version           # Python version managed by uv
 ├── pyproject.toml            # Project metadata and dependencies
 └── uv.lock                   # Reproducible dependency lock
@@ -53,6 +54,13 @@ Set the generated app config's `name` to `services.apps.example`, then add
 Keep cross-service infrastructure in the Django project or in a small shared
 package only when multiple apps genuinely need it. Keep service-specific
 models, views, URLs, templates, and tests inside their own app.
+
+## User model
+
+The project uses `core.User` in the shared `services/core/` app. It is an
+`AbstractUser` subclass with a UUID primary key. Reference the configured user
+model through `settings.AUTH_USER_MODEL` in model relations and
+`get_user_model()` at runtime.
 
 ## Dependencies
 
