@@ -14,8 +14,9 @@
 
 ## Working conventions
 
-- Read the relevant project-local skill under `.opencode/skills/` before a
-  matching task. The skills are sourced from `lordematus/skills`.
+- Read the relevant skill from the `.opencode/skills/` submodule before a
+  matching task. The source of truth is `lordematus/skills`; do not copy skills
+  into this repository. Initialize the submodule if the skill files are absent.
 - Preserve the `uv.lock` lockfile and update it through `uv` when dependencies
   change.
 - Never commit `.venv/`, local SQLite databases, secrets, or real environment

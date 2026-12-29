@@ -1,0 +1,4 @@
+[submodule ".opencode/skills"]
+	path = .opencode/skills
+	url = https://github.com/lordematus/skills.git
+	branch = main

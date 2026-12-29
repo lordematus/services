@@ -63,6 +63,24 @@ variable names in `.env.example` without adding real credentials.
 
 ## Skills
 
-Project-local OpenCode skills from
-[`lordematus/skills`](https://github.com/lordematus/skills) are vendored under
-`.opencode/skills/`. Read the relevant skill before making changes.
+OpenCode skills are sourced from
+[`lordematus/skills`](https://github.com/lordematus/skills), tracked as a Git
+submodule at `.opencode/skills/`. This keeps the skills repository as the
+single source of truth; this project records only the pinned submodule commit.
+
+Clone with the skills included:
+
+```sh
+git clone --recurse-submodules git@github.com:lordematus/services.git
+```
+
+For an existing checkout, initialize or restore the skills with:
+
+```sh
+git submodule update --init --recursive
+```
+
+Read the relevant skill before making changes. To intentionally update the
+pinned skills revision to the latest `main`, run
+`git submodule update --remote --merge .opencode/skills`, then commit the
+resulting submodule pointer in this repository.
