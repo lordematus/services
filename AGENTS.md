@@ -7,10 +7,10 @@
 - Use `uv` for Python environment and dependency management; run project
   commands through `uv run`.
 - Django project settings and URLs live in `services/services/`.
-- Keep shared project functionality in the top-level `services/core/` app.
-  Place independent service apps in `services/services/apps/<app_name>/`.
-  Give each app its own models, views, URLs, templates, and tests; register its
-  `AppConfig` in `INSTALLED_APPS`.
+- Keep shared project functionality in `services/core/`. Place each independent
+  service app directly in `services/<app_name>/`, alongside `manage.py` and the
+  inner `services/` project package. Give each app its own models, views, URLs,
+  templates, and tests; register its `AppConfig` in `INSTALLED_APPS`.
 - Keep shared code minimal and promote it only when multiple apps need it.
 
 ## Working conventions

@@ -26,14 +26,14 @@ Run Django's project checks with:
 uv run python services/manage.py check
 ```
 
-Create an app under the shared app package with:
+Create a service app with:
 
 ```sh
-uv run python services/manage.py startapp example services/services/apps/example
+uv run python services/manage.py startapp example services/example
 ```
 
-Set the generated app config's `name` to `services.apps.example`, then add
-`services.apps.example.apps.ExampleConfig` to `INSTALLED_APPS`.
+The generated app config already uses the `example` package name. Add
+`example.apps.ExampleConfig` to `INSTALLED_APPS`.
 
 ## Project layout
 
@@ -43,9 +43,9 @@ Set the generated app config's `name` to `services.apps.example`, then add
 │   ├── core/                 # Shared project functionality and user model
 │   ├── manage.py
 │   └── services/
-│       ├── apps/             # Individual service apps
 │       ├── settings.py       # Project settings
 │       └── urls.py           # Root URL configuration
+│   └── <app_name>/           # One Django app for each independent service
 ├── .python-version           # Python version managed by uv
 ├── pyproject.toml            # Project metadata and dependencies
 └── uv.lock                   # Reproducible dependency lock
